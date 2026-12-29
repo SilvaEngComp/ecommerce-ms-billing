@@ -8,7 +8,7 @@ import java.io.InputStream;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
+import java.io.ByteArrayInputStream;
 
 import com.eliabsilva.ecommerce.billing.application.S3UploadUseCase;
 
@@ -16,17 +16,16 @@ import com.eliabsilva.ecommerce.billing.application.S3UploadUseCase;
 public class S3UploadUseCaseImpl implements S3UploadUseCase {
     private final S3Template s3Template;
 
-    @Value("${aws.s3.bucket}")
+    @Value("${spring.cloud.aws.s3.bucket}")
     private  String bucketName;
 
     public S3UploadUseCaseImpl(S3Template s3Template) {
         this.s3Template = s3Template;
     }
 
-    public String uploadFile(String key, MultipartFile file) throws IOException {
-        try (InputStream inputStream = file.getInputStream()) {
-            S3Resource resource = s3Template.upload(bucketName, key, inputStream);
+    @Override
+    public String uploadFile(String key, InputStream content) throws IOException {
+            S3Resource resource = s3Template.upload(bucketName, key, content);
             return resource.getURI().toString();
-        }
     }
 }
