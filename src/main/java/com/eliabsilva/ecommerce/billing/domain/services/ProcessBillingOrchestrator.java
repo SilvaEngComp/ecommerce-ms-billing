@@ -3,6 +3,8 @@ package com.eliabsilva.ecommerce.billing.domain.services;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -39,7 +41,7 @@ public void uploadFileToS3(MultipartFile file) {
 
 
 @Override
-public String getUrl(String fileName) {
+public String getUrl(String fileName) throws URISyntaxException {
     return this.s3RetrieveBillingUseCase.getUrl(fileName);
 }
 }

@@ -5,11 +5,15 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.eliabsilva.ecommerce.billing.application.ports.input.ProcessBillingUseCase;
 
+import java.net.URI;
+import java.net.URISyntaxException;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 
 
@@ -36,8 +40,12 @@ public class BillingController {
     }
 
     @GetMapping("/retrieve/{fileName}")
-    public String retrieveBilling(@RequestAttribute("fileName") String fileName) {
-        return this.service.getUrl(fileName);
+    public ResponseEntity<String> retrieveBilling(@PathVariable("fileName") String fileName) {
+        try{
+        return ResponseEntity.ok(this.service.getUrl(fileName).toString());
+        }catch(URISyntaxException e){
+            return ResponseEntity.status(500).body("Error while retrieving file "+e.getMessage());
+        }
     }
     
     
