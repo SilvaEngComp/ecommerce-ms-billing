@@ -1,9 +1,9 @@
-package com.eliabsilva.ecommerce.billing.application;
+package com.eliabsilva.ecommerce.billing.application.ports.input;
 
 import java.io.IOException;
-import java.io.InputStream;
+import com.eliabsilva.ecommerce.billing.domain.model.BuketFile;
 
 
 public interface S3UploadUseCase {
-String uploadFile(String key, InputStream content) throws IOException; 
+void uploadFile(BuketFile bucketFile) throws IOException; 
 }
