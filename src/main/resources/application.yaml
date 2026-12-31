@@ -1,6 +1,11 @@
 spring:
   application:
     name: billing
+  kafka:
+    bootstrap-servers: 'http://localhost:29092'
+    consumer:
+      group-id: ecommerce-billing
+      auto-offset-reset: earliest
   cloud:
     aws:
       region:
@@ -10,7 +15,13 @@ spring:
       credentials:
         access-key: ${AWS_ACCESS_KEY_ID}
         secret-key: ${AWS_SECRET_ACCESS_KEY}
+  ecommerce:
+    config:
+      kafka:
+        topics:
+          payed-orders: 'ecommerce.payed-orders' 
+
 
 server:
-  port: 8083
+  port: 8084
   

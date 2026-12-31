@@ -1,4 +1,4 @@
-package com.eliabsilva.ecommerce.billing.config.props;
+package com.eliabsilva.ecommerce.billing.infrastructure.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
