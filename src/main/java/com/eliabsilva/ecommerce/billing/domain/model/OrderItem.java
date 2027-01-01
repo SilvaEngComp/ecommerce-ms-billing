@@ -2,6 +2,15 @@ package com.eliabsilva.ecommerce.billing.domain.model;
 
 import java.math.BigDecimal;
 
-public record OrderItem(Long code, String descrition, BigDecimal unitPrice, Integer quantity,BigDecimal total) {
+import lombok.AllArgsConstructor;
+import lombok.Data;
 
+@Data
+@AllArgsConstructor
+public class OrderItem{
+    private Long code;
+    private String descrition;
+    private BigDecimal unitPrice;
+    private Integer quantity;
+    private BigDecimal total;
 }

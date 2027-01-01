@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import com.eliabsilva.ecommerce.billing.application.ports.input.S3UploadUseCase;
-import com.eliabsilva.ecommerce.billing.domain.model.BuketFile;
+import com.eliabsilva.ecommerce.billing.domain.model.BucketFile;
 
 @Component
 public class S3UploadService implements S3UploadUseCase {
@@ -25,7 +25,7 @@ public class S3UploadService implements S3UploadUseCase {
     }
 
     @Override
-    public void uploadFile(BuketFile bucketFile) throws IOException {
+    public void uploadFile(BucketFile bucketFile) throws IOException {
         try {
             S3Resource resource = s3Template.upload(
                     bucketName,
@@ -39,4 +39,6 @@ public class S3UploadService implements S3UploadUseCase {
             throw e;
         }
     }
+
+   
 }

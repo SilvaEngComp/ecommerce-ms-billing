@@ -18,7 +18,7 @@ public class OrderMapper {
     public Order map(OrderDetailRepresentation representation){
         Client client = new Client(representation.name(),representation.cpf(),representation.street(), representation.houseNumber(), representation.district(), representation.email(), representation.phone());
         List<OrderItem> itens = representation.itens().stream().map(this::mapItem).collect(Collectors.toList());
-        return new Order(representation.orderCode(),client,representation.orderDate(),itens);
+        return new Order(representation.orderCode(),client,representation.orderDate(),representation.total(),itens);
     }
 
     private OrderItem mapItem(OrderItemDetailRepresentation representation){

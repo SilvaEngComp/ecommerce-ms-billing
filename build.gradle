@@ -50,6 +50,9 @@ dependencies {
     //swagger
 	// Note: Version 3.0.0+ is required for Spring Boot 4.x
 	implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.0'
+    //JasperReports
+    implementation 'net.sf.jasperreports:jasperreports:7.0.0'
+    implementation("net.sf.jasperreports:jasperreports-pdf:7.0.0")
 }
 
 tasks.named('test') {
