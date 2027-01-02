@@ -8,16 +8,12 @@ import com.eliabsilva.ecommerce.billing.domain.model.BucketFile;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;
 
-import java.io.IOException;
 import java.io.InputStream;
-import java.io.UncheckedIOException;
-import java.net.URI;
 import java.net.URISyntaxException;
 
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -60,7 +56,7 @@ public class BillingController {
         try {
             
             return ResponseEntity.ok(this.service.kafkaSubcriberSimulator(json));
-        } catch (URISyntaxException e) {
+        } catch (Exception e) {
             return ResponseEntity.status(500).body("Error while retrieving file " + e.getMessage());
         }
     }

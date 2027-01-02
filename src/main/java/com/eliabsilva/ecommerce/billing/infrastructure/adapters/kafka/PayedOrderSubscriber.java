@@ -19,15 +19,15 @@ public class PayedOrderSubscriber {
     private final OrderMapper orderMapper;
 
 
-    // @KafkaListener(groupId = "${spring.kafka.consumer.groupId}", topics="${spring.config.kafka.topics.payed-orders}")
-    // public void listen(String json){
-    //     try{
-    //         var representation = jsonMapper.readValue(json,OrderDetailRepresentation.class);
-    //         Order order = orderMapper.map(representation);
-    //         service.generate(order);
-    //     }catch(Exception e){
-    //         e.printStackTrace();
-    //     }
-    // }
+    @KafkaListener(groupId = "${spring.kafka.consumer.group-id}", topics="${spring.ecommerce.config.kafka.topics.payed-orders}")
+    public void listen(String json){
+        try{
+            var representation = jsonMapper.readValue(json,OrderDetailRepresentation.class);
+            Order order = orderMapper.map(representation);
+            service.generate(order);
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+    }
 
 }

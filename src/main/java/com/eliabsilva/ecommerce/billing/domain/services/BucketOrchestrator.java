@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.eliabsilva.ecommerce.billing.application.ports.input.BucketOrchestratorUseCase;
+import com.eliabsilva.ecommerce.billing.application.ports.input.ProcessInvoiceUseCase;
 import com.eliabsilva.ecommerce.billing.application.ports.input.S3RetrieveBillingUseCase;
 import com.eliabsilva.ecommerce.billing.application.ports.input.S3UploadUseCase;
 import com.eliabsilva.ecommerce.billing.domain.mapper.OrderMapper;
@@ -29,7 +30,7 @@ public class BucketOrchestrator implements BucketOrchestratorUseCase {
     private final S3RetrieveBillingUseCase s3RetrieveBillingUseCase;
 
     private final JsonMapper jsonMapper;
-    private final InvoiceGeneratorService invoiceGeneratorService;
+    private final ProcessInvoiceUseCase processInvoiceService;
     private final OrderMapper orderMapper;
 
     @Override
@@ -47,7 +48,7 @@ public class BucketOrchestrator implements BucketOrchestratorUseCase {
         try {
             var representation = jsonMapper.readValue(json, OrderDetailRepresentation.class);
             Order order = orderMapper.map(representation);
-            invoiceGeneratorService.generate(order);
+           return processInvoiceService.generate(order);
 
         } catch (Exception e) {
             e.printStackTrace();

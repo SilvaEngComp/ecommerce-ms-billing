@@ -19,7 +19,7 @@ import lombok.RequiredArgsConstructor;
 public class ProcessInvoiceService implements ProcessInvoiceUseCase {
 
     private final GenerateInvoiceUseCase invoiceService;
-    private final BucketOrchestratorUseCase buketOchestrator;
+    private final S3UploadService s3UploadService;
 
     @Override
     public String generate(Order order) {
@@ -30,7 +30,7 @@ public class ProcessInvoiceService implements ProcessInvoiceUseCase {
 
             var bucketFile = new BucketFile(fileName, new ByteArrayInputStream(byteArray), MediaType.APPLICATION_PDF,
                     byteArray.length);
-            buketOchestrator.uploadFileToS3(bucketFile);
+            s3UploadService.uploadFile(bucketFile);
             return fileName;
         } catch (IOException e) {
             // TODO Auto-generated catch block

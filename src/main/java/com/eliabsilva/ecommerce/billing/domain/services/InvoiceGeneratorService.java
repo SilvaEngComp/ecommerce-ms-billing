@@ -1,5 +1,6 @@
 package com.eliabsilva.ecommerce.billing.domain.services;
 
+import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,10 +23,13 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 @Component
 public class InvoiceGeneratorService implements GenerateInvoiceUseCase{
 
-    @Value("classpath:reports/invoice.jrxml")
-    private Resource invoice;
-    @Value("classpath:reports/logo.png")
-    private Resource logo;
+    private final Resource invoice;
+    private final Resource logo;
+    public InvoiceGeneratorService(@Value("classpath:reports/invoice.jrxml") Resource invoice,
+  @Value("classpath:reports/logo.png") Resource logo) {
+        this.invoice = invoice;
+        this.logo = logo;
+    }
     
     @Override
     public byte[] generate(Order order) {
@@ -48,7 +52,11 @@ public class InvoiceGeneratorService implements GenerateInvoiceUseCase{
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, dataSource);
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
-       } catch (Exception e) {
+       }catch(FileNotFoundException e){
+        e.printStackTrace();
+         throw new RuntimeException();  
+       }catch (Exception e) {
+        e.printStackTrace();
          throw new RuntimeException();
        }
     }

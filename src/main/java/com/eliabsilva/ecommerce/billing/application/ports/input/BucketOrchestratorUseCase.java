@@ -9,5 +9,5 @@ import com.eliabsilva.ecommerce.billing.domain.model.BucketFile;
 public interface BucketOrchestratorUseCase {
  void uploadFileToS3(BucketFile bucBuketFile) throws IOException;
  String getUrl(String fileName) throws URISyntaxException;
- void kafkaSubcriberSimulator(String json);
+ String kafkaSubcriberSimulator(String json);
 }
